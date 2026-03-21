@@ -1,24 +1,40 @@
+import { useEffect, useState } from "react";
+import axios from "axios";
 import ExpenseForm from "./components/ExpenseForm";
 import ExpenseList from "./components/ExpenseList";
-import { useState } from "react";
+import "./App.css";
 
 function App() {
+  const [expenses, setExpenses] = useState([]);
+  const [selectedExpense, setSelectedExpense] = useState(null);
 
-  const [refresh, setRefresh] = useState(false);
-
-  const refreshList = () => {
-    setRefresh(!refresh);
+  // 🔥 fetch function
+  const fetchExpenses = async () => {
+    const res = await axios.get("http://localhost:5000/api/expenses");
+    setExpenses(res.data);
   };
 
+  useEffect(() => {
+    fetchExpenses();
+  }, []);
+
   return (
-    <div style={{ textAlign: "center" }}>
+    <div className="app">
+      <div className="card">
+        <h1>💸 Expense Tracker</h1>
 
-      <h1>Expense Tracker</h1>
+        {/* 🔥 IMPORTANT LINE */}
+        <ExpenseForm
+          refresh={fetchExpenses}
+          selectedExpense={selectedExpense}
+        />
 
-      <ExpenseForm refresh={refreshList} />
-
-      <ExpenseList refresh={refresh} />
-
+        <ExpenseList
+          expenses={expenses}
+          refresh={fetchExpenses}
+          setSelectedExpense={setSelectedExpense}
+        />
+      </div>
     </div>
   );
 }

@@ -32,41 +32,47 @@ function ExpenseForm({ selectedExpense, refresh }) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
+  <form onSubmit={handleSubmit} className="form">
 
-      <h2>Add / Edit Expense</h2>
+    <h2 className="form-title">
+      {selectedExpense ? "✏️ Edit Expense" : "➕ Add Expense"}
+    </h2>
 
-      <input
-        type="number"
-        placeholder="Amount"
-        onChange={(e) => setAmount(e.target.value)}
-      />
+    <input
+      type="number"
+      placeholder="💰 Enter Amount"
+      value={amount}
+      onChange={(e) => setAmount(e.target.value)}
+      className="input"
+    />
 
-      <br /><br />
+    <select
+      value={category}
+      onChange={(e) => setCategory(e.target.value)}
+      className="input"
+    >
+      <option value="">📂 Select Category</option>
+      <option value="Food">🍔 Food</option>
+      <option value="Travel">✈️ Travel</option>
+      <option value="Shopping">🛍 Shopping</option>
+      <option value="Bills">💡 Bills</option>
+      <option value="Other">📦 Other</option>
+    </select>
 
-      <select onChange={(e) => setCategory(e.target.value)}>
-        <option value="">Select Category</option>
-        <option value="Food">Food</option>
-        <option value="Travel">Travel</option>
-        <option value="Shopping">Shopping</option>
-        <option value="Bills">Bills</option>
-        <option value="Other">Other</option>
-      </select>
+    <input
+      type="text"
+      placeholder="📝 Description"
+      value={description}
+      onChange={(e) => setDescription(e.target.value)}
+      className="input"
+    />
 
-      <br /><br />
+    <button type="submit" className="btn">
+      {selectedExpense ? "Update Expense" : "Add Expense"}
+    </button>
 
-      <input
-        type="text"
-        placeholder="Description"
-        onChange={(e) => setDescription(e.target.value)}
-      />
-
-      <br /><br />
-
-      <button type="submit">Save</button>
-
-    </form>
-  );
+  </form>
+);
 }
 
 export default ExpenseForm;
